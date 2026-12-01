@@ -1,185 +1,93 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { PROFILE } from "../data";
 
-const navLinks = [
-  {name: "Home", href: "#home", icon: "🏠"},
-  {name: "About", href: "#about", icon: "👨‍💻"},
-  {name: "Skills", href: "#skills", icon: "⚡"},
-  {name: "Projects", href: "#projects", icon: "🚀"},
-  {name: "Contact", href: "#contact", icon: "📧"},
+const LINKS = [
+  ["home", "home"],
+  ["about", "about"],
+  ["experience", "experience"],
+  ["skills", "skills"],
+  ["projects", "projects"],
+  ["github", "github"],
+  ["contact", "contact"],
 ];
 
 export default function Navbar() {
+  const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      setScrolled(scrollTop > 50);
-
-      // Update active section based on scroll position
-      const sections = navLinks.map(link => link.href.substring(1));
-      const currentSection = sections.find(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
-      if (currentSection) {
-        setActiveSection(currentSection);
-      }
+    const onScroll = () => {
+      const h = document.documentElement;
+      setProgress((h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100);
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    LINKS.forEach(([id]) => {
+      const el = document.getElementById(id);
+      el && io.observe(el);
+    });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
   }, []);
 
   return (
-    <motion.nav 
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className={`w-full fixed top-0 left-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'glass-strong border-b border-white/10 py-3' 
-          : 'bg-transparent py-6'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 lg:px-8">
-        {/* Enhanced Logo */}
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="relative"
-        >
-          <span className="font-bold text-2xl gradient-text tracking-wider">
-            Prince Yadav
-          </span>
-          <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-indigo-400 to-purple-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
-        </motion.div>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#070b12]/75 backdrop-blur-md">
+      <div className="absolute bottom-0 left-0 h-px bg-gradient-to-r from-cyan-400 to-emerald-400" style={{ width: `${progress}%` }} />
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 font-mono text-sm">
+        <a href="#home" className="text-slate-100">
+          <span className="text-emerald-400">~/</span>prince<span className="text-cyan-400">.dev</span>
+          <span className="cursor ml-0.5" />
+        </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-2">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.substring(1);
-            return (
-              <motion.a
-                key={link.href}
-                href={link.href}
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                className={`relative px-6 py-3 rounded-2xl font-medium transition-all duration-300 ${
-                  isActive 
-                    ? 'glass text-white shadow-lg' 
-                    : 'text-gray-300 hover:text-white hover:glass'
+        <ul className="hidden items-center gap-1 md:flex">
+          {LINKS.map(([id, label], i) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className={`rounded-md px-3 py-1.5 transition-colors ${
+                  active === id ? "bg-cyan-400/10 text-cyan-300" : "text-slate-400 hover:text-slate-100"
                 }`}
               >
-                <span className="flex items-center gap-2">
-                  <span className="text-sm">{link.icon}</span>
-                  {link.name}
-                </span>
-                {isActive && (
-                  <motion.div
-                    layoutId="activeTab"
-                    className="absolute inset-0 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-2xl -z-10"
-                  />
-                )}
-              </motion.a>
-            );
-          })}
-        </div>
+                <span className="text-slate-600">0{i + 1}.</span> {label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={PROFILE.resume} download="Prince_Kumar_Resume.pdf" className="btn-ghost ml-2 !py-1.5">
+              resume.pdf
+            </a>
+          </li>
+        </ul>
 
-        {/* Enhanced Mobile Menu Button */}
-        <motion.button 
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          className="md:hidden relative p-3 glass rounded-2xl" 
-          onClick={() => setOpen(!open)} 
-          aria-label="Menu"
-        >
-          <div className="w-6 h-6 flex flex-col justify-center items-center">
-            <motion.div 
-              animate={{
-                rotate: open ? 45 : 0,
-                y: open ? 2 : -2
-              }}
-              className="w-full h-0.5 bg-gradient-to-r from-indigo-400 to-purple-400 rounded transition-all duration-300"
-            />
-            <motion.div 
-              animate={{
-                opacity: open ? 0 : 1
-              }}
-              className="w-full h-0.5 bg-gradient-to-r from-indigo-400 to-purple-400 rounded transition-all duration-300 mt-1.5"
-            />
-            <motion.div 
-              animate={{
-                rotate: open ? -45 : 0,
-                y: open ? -2 : 2
-              }}
-              className="w-full h-0.5 bg-gradient-to-r from-indigo-400 to-purple-400 rounded transition-all duration-300 mt-1.5"
-            />
-          </div>
-        </motion.button>
-      </div>
-      
-      {/* Enhanced Mobile Menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0, y: -20 }}
-            animate={{ opacity: 1, height: "auto", y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -20 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="overflow-hidden md:hidden glass-strong border-t border-white/10 mt-4"
-          >
-            <div className="p-6 space-y-2">
-              {navLinks.map((link, index) => {
-                const isActive = activeSection === link.href.substring(1);
-                return (
-                  <motion.a
-                    key={link.href}
-                    href={link.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center gap-4 p-4 rounded-2xl font-medium transition-all duration-300 ${
-                      isActive 
-                        ? 'glass text-white shadow-lg' 
-                        : 'text-gray-300 hover:text-white hover:glass'
-                    }`}
-                  >
-                    <span className="text-xl">{link.icon}</span>
-                    <span className="text-lg">{link.name}</span>
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeMobileTab"
-                        className="ml-auto w-2 h-2 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full"
-                      />
-                    )}
-                  </motion.a>
-                );
-              })}
-              
-              {/* Mobile menu decoration */}
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.5 }}
-                className="pt-4 mt-4 border-t border-white/10"
-              >
-                <div className="text-center text-sm text-gray-400">
-                  <span className="gradient-text font-medium">Made with ❤️ by Prince</span>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+        <button className="text-2xl text-slate-200 md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+          {open ? <HiX /> : <HiMenuAlt3 />}
+        </button>
+      </nav>
+
+      {open && (
+        <ul className="border-t border-white/5 bg-[#070b12] px-5 py-3 font-mono text-sm md:hidden">
+          {LINKS.map(([id, label], i) => (
+            <li key={id}>
+              <a href={`#${id}`} onClick={() => setOpen(false)} className="block py-2.5 text-slate-300">
+                <span className="text-slate-600">0{i + 1}.</span> {label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={PROFILE.resume} download="Prince_Kumar_Resume.pdf" className="block py-2.5 text-emerald-400">
+              ↓ resume.pdf
+            </a>
+          </li>
+        </ul>
+      )}
+    </header>
   );
 }

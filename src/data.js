@@ -8,11 +8,11 @@ import ScorEazy from "./assets/ScorEazy.webp";
 
 export const PROFILE = {
   name: "Prince Kumar",
-  headline: "Full Stack Engineer | Backend APIs | Cloud Deployment",
-  roles: ["Software Development Engineer", "Cloud & Backend Engineer", "Full Stack Engineer"],
-  company: "Visio Apps Pvt Ltd",
+  headline: "Software Engineer — Cloud & Backend Infrastructure | AWS · Docker · Linux · CI/CD · AI/ML Model Deployment",
+  roles: ["Cloud & Backend Infrastructure", "AI/ML Model Deployment", "AWS · Docker · CI/CD"],
+  company: "Louie Voice (Visio Apps Pvt Ltd)",
   tagline:
-    "I build full-stack web apps and REST APIs with React, Node.js and Express, and run them reliably on AWS with Docker, Linux and CI/CD.",
+    "I run cloud and backend infrastructure on AWS and deploy AI/ML models — including GPU-based inference workloads — with Docker, Linux and CI/CD. Earlier I built full-stack apps with React and Node.js.",
   location: "Patna, India",
   email: "pkryadav9304@gmail.com",
   photo: Profile,
@@ -28,72 +28,73 @@ export const SOCIAL = [
 ];
 
 export const HERO_STATS = [
+  { value: "AWS", label: "EC2 · VPC · Auto Scaling" },
+  { value: "AI/ML", label: "model deployment & GPU inference" },
   { value: "20%", label: "faster API responses" },
-  { value: "AWS", label: "EC2 · S3 · ALB" },
-  { value: "3", label: "full-stack projects shipped" },
 ];
 
 export const ABOUT_TEXT = [
-  "I'm a Software Development Engineer working on cloud and backend systems at Visio Apps, where I manage AWS infrastructure and ship containerised applications.",
-  "I started as a full-stack developer — React on the front, Node.js, Express and MongoDB behind it — and I still build complete products end to end: secure REST APIs, role-based access, dashboards and deployments.",
-  "I care about reliability: query optimisation, caching, load testing and monitoring so that what ships also stays fast and available.",
+  "I'm a Software Engineer at Louie Voice (Visio Apps Pvt Ltd), working on cloud and backend infrastructure for a production platform.",
+  "Day to day I manage AWS — EC2, S3, IAM, VPC, API Gateway, load balancers and Auto Scaling — deploy and test AI/ML models including GPU-based inference workloads with Docker and CI/CD, and monitor latency, concurrency and resource utilisation with CloudWatch and load testing.",
+  "Before this I worked as a Full Stack Developer Intern at FloNeo, where I improved API response time by 20%, and I've built full-stack apps with React, Node.js and MongoDB — so I understand the applications I deploy end to end.",
 ];
 
 export const FACTS = [
-  ["role", "Software Development Engineer"],
-  ["company", "Visio Apps Pvt Ltd"],
-  ["focus", "Backend APIs · Cloud Deployment"],
+  ["role", "Software Engineer"],
+  ["company", "Louie Voice (Visio Apps Pvt Ltd)"],
+  ["focus", "Cloud & Backend Infra · AI/ML Deployment"],
   ["education", "B.Tech CSE, Sandip University"],
   ["location", "Patna, India"],
 ];
 
 export const EXPERIENCE = [
   {
-    role: "Software Development Engineer (Cloud & Backend)",
-    org: "Visio Apps Pvt Ltd",
+    role: "Software Engineer",
+    org: "Louie Voice (Visio Apps Pvt Ltd)",
     when: "Apr 2026 – Present",
     where: "Remote",
     current: true,
     points: [
-      "Manage AWS infrastructure using EC2, S3 and ALB/ELB to support application deployments.",
-      "Deploy AI/ML models on AWS EC2 and containerise applications with Docker for repeatable releases.",
-      "Perform load testing, monitoring and infrastructure tuning to improve performance and availability.",
+      "Manage AWS infrastructure — EC2, S3, IAM, VPC, API Gateway, load balancers and Auto Scaling — for application and model deployments.",
+      "Deploy and test AI/ML models, including GPU-based inference workloads, in Docker containers on Linux with CI/CD workflows.",
+      "Monitor and optimise latency, concurrency and resource utilisation using CloudWatch and load testing.",
+      "Build and maintain cloud application infrastructure and deployment workflows for scalable computing environments.",
     ],
-    tags: ["AWS", "EC2", "S3", "ALB/ELB", "Docker", "Linux"],
+    tags: ["AWS", "EC2", "VPC", "IAM", "Auto Scaling", "Docker", "Linux", "CI/CD", "CloudWatch", "AI/ML Deployment"],
   },
   {
-    role: "Backend Developer Intern",
+    role: "Full Stack Developer Intern",
+    client: "Low-code/no-code application platform",
     org: "FloNeo Technologies",
     when: "Nov 2025 – Apr 2026",
     where: "Remote",
     points: [
       "Improved API response time by 20% through query optimisation and caching.",
-      "Designed backend modules with Node.js and Express and built API integrations for key features.",
-      "Improved code quality through testing, logging, monitoring and code reviews.",
+      "Built backend modules with Node.js and Express and API integrations for platform features; contributed frontend features to workflow modules.",
+      "Developed a Loan Origination & Management System covering loan applications, approvals and servicing, with reporting dashboards, role-based access, data encryption and audit trails.",
     ],
-    tags: ["Node.js", "Express", "REST APIs", "Caching"],
+    tags: ["Node.js", "Express", "React", "REST APIs", "Caching", "RBAC", "Audit trails"],
   },
 ];
 
 export const EDUCATION = [
   { title: "B.Tech in Computer Science and Engineering", org: "Sandip University", when: "2024 – 2028" },
-  { title: "Career Accelerator Programme", org: "Prepleaf by Masai · Bengaluru", when: "Apr 2023 – Apr 2025" },
+  { title: "Career Accelerator Programme (Full Stack)", org: "Prepleaf by Masai · Bengaluru", when: "Apr 2023 – Apr 2025" },
 ];
 
 const dev = (name, path) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${path}.svg`;
 
 export const SKILL_GROUPS = [
   {
-    cmd: "ls ./frontend",
-    title: "Frontend",
+    cmd: "ls ./cloud-ai-infra",
+    title: "Cloud & AI Infrastructure",
     items: [
-      { name: "JavaScript", img: dev("javascript", "javascript-original") },
-      { name: "TypeScript", img: dev("typescript", "typescript-original") },
-      { name: "React.js", img: dev("react", "react-original") },
-      { name: "Tailwind CSS", img: dev("tailwindcss", "tailwindcss-original") },
-      { name: "HTML5", img: dev("html5", "html5-original") },
-      { name: "CSS3", img: dev("css3", "css3-original") },
+      { name: "AWS", img: dev("amazonwebservices", "amazonwebservices-original") },
+      { name: "Docker", img: dev("docker", "docker-original") },
+      { name: "Linux", img: dev("linux", "linux-original") },
+      { name: "CI/CD", img: dev("githubactions", "githubactions-original") },
     ],
+    note: ["EC2", "S3", "IAM", "VPC", "API Gateway", "ALB/ELB", "Auto Scaling", "CloudWatch", "AI/ML model deployment", "GPU inference workloads", "Load testing"],
   },
   {
     cmd: "ls ./backend-data",
@@ -101,21 +102,24 @@ export const SKILL_GROUPS = [
     items: [
       { name: "Node.js", img: dev("nodejs", "nodejs-original") },
       { name: "Express.js", img: dev("express", "express-original") },
+      { name: "Python", img: dev("python", "python-original") },
       { name: "MongoDB", img: dev("mongodb", "mongodb-original") },
+      { name: "PostgreSQL", img: dev("postgresql", "postgresql-original") },
       { name: "SQL", img: dev("mysql", "mysql-original") },
     ],
-    note: ["REST APIs", "JWT", "Role-Based Access Control"],
+    note: ["REST APIs", "JWT Authentication", "Prisma ORM"],
   },
   {
-    cmd: "ls ./cloud-devops",
-    title: "Cloud & DevOps",
+    cmd: "ls ./frontend",
+    title: "Frontend (earlier full-stack work)",
     items: [
-      { name: "AWS", img: dev("amazonwebservices", "amazonwebservices-original") },
-      { name: "Docker", img: dev("docker", "docker-original") },
-      { name: "Linux", img: dev("linux", "linux-original") },
-      { name: "CI/CD", img: dev("githubactions", "githubactions-original") },
+      { name: "JavaScript", img: dev("javascript", "javascript-original") },
+      { name: "TypeScript", img: dev("typescript", "typescript-original") },
+      { name: "React.js", img: dev("react", "react-original") },
+      { name: "Next.js", img: dev("nextjs", "nextjs-original") },
+      { name: "Tailwind CSS", img: dev("tailwindcss", "tailwindcss-original") },
+      { name: "HTML5", img: dev("html5", "html5-original") },
     ],
-    note: ["EC2", "S3", "ALB/ELB", "CloudWatch"],
   },
   {
     cmd: "ls ./tools",
@@ -126,7 +130,7 @@ export const SKILL_GROUPS = [
       { name: "Postman", img: dev("postman", "postman-original") },
       { name: "VS Code", img: dev("vscode", "vscode-original") },
     ],
-    note: ["Query Optimisation", "Caching", "Unit/Load Testing", "Logging", "Monitoring"],
+    note: ["Query Optimisation", "Caching", "Load Testing", "Logging & Monitoring", "Code Reviews"],
   },
 ];
 
@@ -135,15 +139,13 @@ export const PROJECTS = [
     name: "ecommerce-platform",
     title: "Full-Stack E-commerce Platform",
     sub: "Myntra-inspired UI",
-    featured: true,
     points: [
       "Product browsing, cart and order workflows.",
-      "JWT-based authentication and role-based access control.",
-      "Optimised backend queries to improve API performance.",
+      "JWT-based authentication and per-user order data with standardised API responses.",
     ],
+    text: "Shopping platform with product browsing, cart and order workflows backed by a REST API with JWT authentication.",
     stack: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "JWT"],
-    live: "https://myntra-frontend-henna.vercel.app/",
-    code: "https://github.com/callmeprinceyadav/Myntra-Frontend",
+    code: "https://github.com/callmeprinceyadav/Myntra-Backend",
     img: Myntra,
   },
   {
@@ -153,7 +155,7 @@ export const PROJECTS = [
     featured: true,
     points: [
       "Parses PDF/CSV bank statements and auto-categorises transactions with the Google Gemini API.",
-      "REST APIs for upload, search, filtering and editing, with duplicate-transaction detection.",
+      "Node.js/Express REST APIs for statement upload, search, filtering and editing of transactions, backed by MongoDB.",
       "Responsive dashboard with interactive charts for spending trends and categories.",
     ],
     stack: ["React.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Gemini API", "Recharts"],

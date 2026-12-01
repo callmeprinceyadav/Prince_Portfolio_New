@@ -39,9 +39,11 @@ function Media({ p }) {
 function Links({ p }) {
   return (
     <div className="mt-5 flex gap-3">
-      <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2 !text-xs">
-        <FiExternalLink /> live demo
-      </a>
+      {p.live && (
+        <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2 !text-xs">
+          <FiExternalLink /> live demo
+        </a>
+      )}
       <a href={p.code} target="_blank" rel="noopener noreferrer" className="btn-ghost !py-2 !text-xs">
         <FaGithub /> source
       </a>
@@ -64,7 +66,7 @@ export default function Projects() {
   const others = PROJECTS.filter((p) => !p.featured);
   return (
     <section id="projects" className="section">
-      <SectionHead index="04" id="projects" title="projects" sub="Full-stack products I've designed, built and deployed." />
+      <SectionHead index="04" id="projects" title="projects" sub="Applications I built during my full-stack work — including LLM integration with the Gemini API." />
 
       <div className="space-y-10">
         {featured.map((p, i) => (

@@ -6,13 +6,13 @@ import Reveal, { SectionHead } from "./ui/Reveal";
 export default function Skills() {
   return (
     <section id="skills" className="section">
-      <SectionHead index="03" id="skills" title="skills" sub="The stack I build and operate with — from the browser to the server to the cloud." />
+      <SectionHead index="03" id="skills" title="skills" sub="Cloud and AI/ML infrastructure first — backed by backend and earlier full-stack experience." />
 
       <div className="grid gap-6 md:grid-cols-2">
         {SKILL_GROUPS.map((g, i) => (
           <Reveal key={g.title} delay={i * 0.06}>
             <Tilt max={5}>
-              <Window title={`~/${g.title.toLowerCase().replace(/ & /g, "-")}`} bodyClass="p-5">
+              <Window title={`~/${g.cmd.split("./")[1]}`} bodyClass="p-5">
                 <p className="font-mono text-sm text-slate-500">
                   <span className="text-emerald-400">$</span> {g.cmd}
                 </p>

@@ -54,7 +54,7 @@ export default function Contact() {
         <Reveal>
           <Window title="contact.sh" bodyClass="p-5 font-mono text-sm leading-8">
             <p><span className="text-emerald-400">$</span> whoami</p>
-            <p className="pl-4 text-slate-300">{PROFILE.name} — Software Development Engineer</p>
+            <p className="pl-4 text-slate-300">{PROFILE.name} — Software Engineer · Cloud & Backend Infrastructure</p>
             <p><span className="text-emerald-400">$</span> echo $EMAIL</p>
             <p className="pl-4"><a className="text-cyan-300 hover:underline" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a></p>
             <p><span className="text-emerald-400">$</span> echo $LOCATION</p>

@@ -49,7 +49,7 @@ export default function Hero() {
         <div className="max-w-xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/5 px-3 py-1 font-mono text-xs text-emerald-300">
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-            SDE @ {PROFILE.company}
+            Software Engineer @ {PROFILE.company}
           </p>
           <p className="mt-5 font-mono text-lg text-cyan-400 md:text-xl">&gt; Hi, I&apos;m</p>
           <h1 className="mt-1 font-mono text-5xl font-extrabold leading-[1.05] text-slate-50 md:text-7xl">

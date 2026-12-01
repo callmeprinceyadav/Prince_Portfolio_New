@@ -20,6 +20,7 @@ export default function Experience() {
                     <div>
                       <h3 className="font-mono text-lg font-bold text-slate-50">{e.role}</h3>
                       <p className="font-mono text-sm text-cyan-300">@ {e.org}</p>
+                      {e.client && <p className="mt-0.5 text-xs text-slate-500">{e.client}</p>}
                     </div>
                     <div className="text-right font-mono text-xs">
                       <p className={`rounded-full px-2.5 py-1 ${e.current ? "bg-emerald-400/10 text-emerald-300" : "bg-white/5 text-slate-400"}`}>{e.when}</p>
